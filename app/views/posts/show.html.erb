@@ -1,0 +1,25 @@
+<div class="min-h-screen bg-white">
+  <nav class="max-w-3xl mx-auto py-6 px-4 flex justify-between items-center">
+    <%= link_to "← Volver", posts_path, class: "text-gray-400 hover:text-black transition" %>
+    <div class="text-sm font-bold tracking-widest uppercase">Mi Blog</div>
+  </nav>
+
+  <article class="max-w-3xl mx-auto px-4 py-10">
+    <header class="mb-10 text-center">
+      <h1 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4 leading-tight">
+        <%= @post.title %>
+      </h1>
+      
+      <div class="flex items-center justify-center space-x-2 text-sm text-gray-500 mt-4">
+        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center font-bold text-xs text-gray-600">YO</div>
+        <span>Miguel Ángel</span>
+        <span>•</span>
+        <span><%= @post.created_at.strftime("%d %b %Y") %></span>
+      </div>
+    </header>
+
+    <div class="prose prose-lg prose-slate mx-auto font-serif">
+      <%= @post.content %>
+    </div>
+  </article>
+</div>

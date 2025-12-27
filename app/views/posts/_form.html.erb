@@ -1,0 +1,22 @@
+<%= form_with(model: post, class: "contents") do |form| %>
+  <% if post.errors.any? %>
+    <% end %>
+
+  <div class="max-w-3xl mx-auto mt-10">
+    <div class="mb-6">
+      <%= form.text_field :title, 
+          placeholder: "Título del ensayo...", 
+          class: "w-full text-4xl font-serif font-bold border-none focus:ring-0 placeholder-gray-300 px-0" %>
+      </div>
+
+    <div class="prose prose-lg max-w-none mb-10">
+      <%= form.rich_text_area :content, 
+          class: "min-h-[300px] border-none focus:ring-0 text-lg",
+          placeholder: "Empieza a escribir tu historia..." %>
+    </div>
+
+    <div class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-100 p-4 flex justify-end items-center md:static md:bg-transparent md:border-none">
+      <%= form.submit "Publicar Ensayo", class: "bg-black text-white px-6 py-2 rounded-full font-medium hover:bg-gray-800 transition cursor-pointer" %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,21 @@
+<div id="<%= dom_id post %>" class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+  
+  <div class="flex items-center mb-4">
+    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">Yo</div>
+    <div class="ml-3">
+      <p class="text-sm font-semibold">Tu Usuario</p>
+      <p class="text-xs text-gray-500"><%= time_ago_in_words(post.created_at) %> ago</p>
+    </div>
+  </div>
+
+  <p class="text-gray-800 text-lg mb-4"><%= post.content %></p>
+
+  <% if post.image_url.present? %>
+    <img src="<%= post.image_url %>" class="rounded-lg w-full object-cover max-h-96 mb-4">
+  <% end %>
+
+  <div class="flex gap-4 text-gray-500 text-sm">
+    <button class="hover:text-blue-500">💬 Comentar</button>
+    <button class="hover:text-red-500">❤️ Like</button>
+  </div>
+</div>
