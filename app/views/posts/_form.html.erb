@@ -1,22 +1,64 @@
 <%= form_with(model: post, class: "contents") do |form| %>
   <% if post.errors.any? %>
-    <% end %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-lg mt-3 mb-6">
+      <h2><%= pluralize(post.errors.count, "error") %> impidieron guardar este post:</h2>
+      <ul>
+        <% post.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 
-  <div class="max-w-3xl mx-auto mt-10">
-    <div class="mb-6">
+  <div class="max-w-4xl mx-auto mt-10 pb-32"> <div class="mb-8">
       <%= form.text_field :title, 
-          placeholder: "Título del ensayo...", 
-          class: "w-full text-4xl font-serif font-bold border-none focus:ring-0 placeholder-gray-300 px-0" %>
-      </div>
+          placeholder: "Escribe un título genial...", 
+          class: "w-full text-5xl font-serif font-bold border-none focus:ring-0 placeholder-gray-300 px-0 bg-transparent text-gray-900" %>
+    </div>
 
-    <div class="prose prose-lg max-w-none mb-10">
+    <div class="mb-8 bg-gray-50 p-4 rounded-lg border border-gray-100">
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-2">Imagen de Portada (URL)</label>
+      <%= form.text_field :image_url, 
+          placeholder: "https://...", 
+          class: "w-full text-sm border-gray-300 rounded-md focus:border-black focus:ring-black" %>
+    </div>
+
+    <div class="prose prose-lg max-w-none mb-10 min-h-[300px]">
       <%= form.rich_text_area :content, 
-          class: "min-h-[300px] border-none focus:ring-0 text-lg",
+          class: "border-none focus:ring-0 text-lg min-h-[300px]",
           placeholder: "Empieza a escribir tu historia..." %>
     </div>
 
-    <div class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-100 p-4 flex justify-end items-center md:static md:bg-transparent md:border-none">
-      <%= form.submit "Publicar Ensayo", class: "bg-black text-white px-6 py-2 rounded-full font-medium hover:bg-gray-800 transition cursor-pointer" %>
+  </div>
+
+  <div class="fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-md border-t border-gray-200 p-4 z-50 transition-all duration-300">
+    <div class="max-w-4xl mx-auto flex justify-between items-center">
+      
+      <div class="text-sm hidden md:block">
+        <% if post.draft? %>
+          <span class="inline-flex items-center gap-2 text-yellow-700 bg-yellow-50 px-3 py-1 rounded-full border border-yellow-100">
+            <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+            Borrador sin publicar
+          </span>
+        <% elsif post.published? %>
+          <span class="inline-flex items-center gap-2 text-green-700 bg-green-50 px-3 py-1 rounded-full border border-green-100">
+            <span class="w-2 h-2 rounded-full bg-green-500"></span>
+            Publicado visible
+          </span>
+        <% else %>
+           <span class="text-gray-400">Nuevo post</span>
+        <% end %>
+      </div>
+
+      <div class="flex gap-3 ml-auto w-full md:w-auto justify-end">
+        <button name="post[status]" value="draft" class="px-6 py-2.5 rounded-full font-medium text-gray-600 bg-white border border-gray-300 hover:bg-gray-50 hover:border-gray-400 transition cursor-pointer">
+          Guardar Borrador
+        </button>
+
+        <button name="post[status]" value="published" class="px-8 py-2.5 rounded-full font-bold text-white bg-black hover:bg-gray-800 transform hover:-translate-y-0.5 transition duration-200 cursor-pointer shadow-lg">
+          <%= post.published? ? "Actualizar cambios" : "Publicar Ahora" %>
+        </button>
+      </div>
     </div>
   </div>
 <% end %>

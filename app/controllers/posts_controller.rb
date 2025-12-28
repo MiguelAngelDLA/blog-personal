@@ -1,9 +1,16 @@
 class PostsController < ApplicationController
   before_action :set_post, only: %i[ show edit update destroy ]
 
+  before_action :require_user, except: [:index, :show]
   # GET /posts or /posts.json
   def index
-    @posts = Post.all
+    @posts = Post.published.order(created_at: :desc)
+    render :index
+  end
+
+  def drafts
+    @posts = Post.draft.order(created_at: :desc)
+    render :index
   end
 
   # GET /posts/1 or /posts/1.json
@@ -66,11 +73,11 @@ def create
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_post
-      @post = Post.find(params[:id])
+      @post = Post.friendly.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.
     def post_params
-      params.require(:post).permit(:content, :image_url)
+      params.require(:post).permit(:title, :content, :image_url, :status)
     end
 end

@@ -1,25 +1,59 @@
-<div class="min-h-screen bg-white">
-  <nav class="max-w-3xl mx-auto py-6 px-4 flex justify-between items-center">
-    <%= link_to "← Volver", posts_path, class: "text-gray-400 hover:text-black transition" %>
-    <div class="text-sm font-bold tracking-widest uppercase">Mi Blog</div>
+<div class="fixed top-0 left-0 h-1 bg-orange-500 z-50 w-0 transition-all duration-300" id="reading-progress"></div>
+
+<article class="min-h-screen bg-white pb-20">
+  
+  <nav class="max-w-4xl mx-auto py-4 px-4 flex justify-between items-center sticky top-0 bg-white/95 backdrop-blur z-40 border-b border-gray-100 md:border-none">
+    <%= link_to posts_path, class: "group flex items-center text-gray-500 hover:text-black transition" do %>
+      <svg class="w-5 h-5 mr-2 transform group-hover:-translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      <span class="font-medium text-sm">Inicio</span>
+    <% end %>
+    
+    <% if logged_in? %>
+      <%= link_to edit_post_path(@post), class: "text-sm text-gray-400 hover:text-orange-600 underline" do %>
+        Editar
+      <% end %>
+    <% end %>
   </nav>
 
-  <article class="max-w-3xl mx-auto px-4 py-10">
-    <header class="mb-10 text-center">
-      <h1 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4 leading-tight">
-        <%= @post.title %>
-      </h1>
-      
-      <div class="flex items-center justify-center space-x-2 text-sm text-gray-500 mt-4">
-        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center font-bold text-xs text-gray-600">YO</div>
-        <span>Miguel Ángel</span>
-        <span>•</span>
-        <span><%= @post.created_at.strftime("%d %b %Y") %></span>
-      </div>
-    </header>
-
-    <div class="prose prose-lg prose-slate mx-auto font-serif">
-      <%= @post.content %>
+  <header class="max-w-4xl mx-auto px-4 mt-6 md:mt-8 mb-8 md:mb-12 text-center">
+    
+    <div class="flex items-center justify-center space-x-2 text-xs md:text-sm font-bold tracking-widest text-gray-400 uppercase mb-4">
+      <span><%= @post.created_at.strftime("%d %B, %Y") %></span>
     </div>
-  </article>
-</div>
+
+    <h1 class="text-3xl sm:text-4xl md:text-6xl font-serif font-black text-gray-900 leading-tight mb-6 md:mb-8 break-words">
+      <%= @post.title %>
+    </h1>
+
+    <div class="flex items-center justify-center space-x-3 border-t border-b border-gray-100 py-4 md:py-6 inline-flex">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-orange-400 to-red-500 p-0.5">
+        <div class="w-full h-full bg-white rounded-full flex items-center justify-center font-bold text-xs text-orange-600">YO</div>
+      </div>
+      <div class="text-left">
+        <p class="text-sm font-bold text-gray-900">Miguel Ángel</p>
+        <p class="text-xs text-gray-500">2 min de lectura</p>
+      </div>
+    </div>
+  </header>
+
+  <% if @post.image_url.present? %>
+    <div class="w-full max-w-5xl mx-auto px-4 mb-10 md:mb-16">
+      <div class="aspect-video relative rounded-xl md:rounded-2xl overflow-hidden shadow-lg md:shadow-2xl">
+        <img src="<%= @post.image_url %>" class="w-full h-full object-cover" alt="Cover image">
+      </div>
+    </div>
+  <% end %>
+
+  <div class="prose prose-slate md:prose-lg mx-auto px-4 font-serif break-words">
+    <%= @post.content %>
+  </div>
+
+  <div class="max-w-2xl mx-auto px-4 mt-16 pt-10 border-t border-gray-100 text-center">
+    <h3 class="font-bold text-gray-900 mb-2">¿Te gustó lo que leíste?</h3>
+    <p class="text-gray-500 mb-6 text-sm md:text-base">Comparto mis ideas sobre tecnología y vida cada semana.</p>
+    <button class="bg-black text-white px-8 py-3 rounded-full font-bold hover:bg-gray-800 transition w-full md:w-auto">
+      Suscribirse
+    </button>
+  </div>
+
+</article>
